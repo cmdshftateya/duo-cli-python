@@ -1,4 +1,4 @@
-"""Admin API commands for operator workflows and MCP-facing reuse."""
+"""Admin API commands for operator workflows."""
 
 import json
 from typing import Any, Iterable, Sequence

@@ -1,4 +1,4 @@
-"""Admin API wrapper used by the CLI and future MCP-facing integrations."""
+"""Admin API wrapper used by the CLI."""
 
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Sequence, Union
@@ -7,6 +7,7 @@ import duo_client
 
 from duo_cli.config import get_client_kwargs
 
+# Interactive CLI defaults chosen to keep output readable.
 DEFAULT_LIST_LIMIT = 100
 DEFAULT_LOG_LIMIT = 20
 

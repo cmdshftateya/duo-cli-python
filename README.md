@@ -96,7 +96,7 @@ duo-cli -o json universal login jsmith
 
 ### Admin API
 
-These commands provide a first milestone of high-value Admin API coverage for operators, shell scripts, and MCP servers. JSON output returns the full underlying API response, while table output shows a compact summary.
+These commands provide a first milestone of high-value Admin API coverage for operators and shell scripts. JSON output returns the full underlying API response, while table output shows a compact summary.
 
 | Command | Description |
 |---------|-------------|
@@ -115,6 +115,44 @@ These commands provide a first milestone of high-value Admin API coverage for op
 | `duo-cli admin logs administrator` | Fetch recent administrator log events |
 | `duo-cli admin logs activity` | Fetch recent activity log events |
 | `duo-cli admin raw <METHOD> <PATH>` | Call an Admin API path directly for long-tail coverage |
+
+#### Admin API Examples
+
+```bash
+# Save Admin API credentials
+duo-cli configure --api admin
+
+# Confirm the Admin API integration works
+duo-cli admin check
+
+# Find a user by username
+duo-cli admin users --username aateya
+
+# Inspect a small slice of the tenant
+duo-cli admin users --limit 10
+duo-cli admin groups --limit 10
+duo-cli admin phones --limit 10
+duo-cli admin integrations --limit 10
+duo-cli admin policies --limit 10
+
+# Fetch a single object by ID/key
+duo-cli admin user DUXXXXXXXXXXXXXXXXXX
+duo-cli admin group DGXXXXXXXXXXXXXXXXXX
+duo-cli admin phone DPXXXXXXXXXXXXXXXXXX
+duo-cli admin integration DIXXXXXXXXXXXXXXXXXX
+duo-cli admin policy POXXXXXXXXXXXXXXXXXX
+
+# Look at recent logs
+duo-cli admin logs auth --days 7 --limit 20
+duo-cli admin logs administrator --days 7 --limit 20
+duo-cli admin logs activity --days 7 --limit 20
+
+# Use JSON for scripts
+duo-cli -o json admin users --limit 5
+
+# Call an endpoint directly when there is not a dedicated command yet
+duo-cli admin raw GET /admin/v1/users -p limit=1
+```
 
 ### Auth API
 
