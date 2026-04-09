@@ -30,9 +30,10 @@ pip install -e .
 
 ## Configuration
 
-Duo has separate **Auth API** and **Universal Prompt (Web SDK)** integrations — configure each one you need:
+Duo has separate **Admin API**, **Auth API**, and **Universal Prompt (Web SDK)** integrations — configure each one you need:
 
 ```bash
+duo-cli configure --api admin
 duo-cli configure --api auth
 duo-cli configure --api universal
 ```
@@ -42,6 +43,11 @@ The interactive setup walks you through where to find credentials in the Duo Adm
 Credentials are stored in `~/.duo-cli/config.json`. You can also use environment variables (useful for CI/agents):
 
 ```bash
+# Admin API
+export DUO_ADMIN_IKEY=DIXXXXXXXXXXXXXXXXXX
+export DUO_ADMIN_SKEY=your-secret-key
+export DUO_ADMIN_HOST=api-XXXXXXXX.duosecurity.com
+
 # Auth API
 export DUO_AUTH_IKEY=DIXXXXXXXXXXXXXXXXXX
 export DUO_AUTH_SKEY=your-secret-key
@@ -56,6 +62,17 @@ export DUO_UNIVERSAL_HOST=api-XXXXXXXX.duosecurity.com
 ## Quick Start
 
 ```bash
+# Verify Admin API credentials
+duo-cli admin check
+
+# List users, groups, phones, integrations, and policies
+duo-cli admin users --limit 25
+duo-cli admin groups --limit 25
+duo-cli admin integrations --limit 25
+
+# Inspect recent logs
+duo-cli admin logs auth --days 7 --limit 20
+
 # Verify credentials
 duo-cli auth check
 
@@ -76,6 +93,28 @@ duo-cli -o json universal login jsmith
 ```
 
 ## Commands
+
+### Admin API
+
+These commands provide a first milestone of high-value Admin API coverage for operators, shell scripts, and MCP servers. JSON output returns the full underlying API response, while table output shows a compact summary.
+
+| Command | Description |
+|---------|-------------|
+| `duo-cli admin check` | Verify Admin API credentials and return account summary data |
+| `duo-cli admin users [--username <username>]` | List users or filter to a single username |
+| `duo-cli admin user <user_id>` | Fetch a single user |
+| `duo-cli admin groups` | List groups |
+| `duo-cli admin group <group_id>` | Fetch a single group |
+| `duo-cli admin phones` | List phones |
+| `duo-cli admin phone <phone_id>` | Fetch a single phone |
+| `duo-cli admin integrations` | List integrations |
+| `duo-cli admin integration <integration_key>` | Fetch a single integration |
+| `duo-cli admin policies` | List policies |
+| `duo-cli admin policy <policy_key>` | Fetch a single policy |
+| `duo-cli admin logs auth` | Fetch recent authentication log events |
+| `duo-cli admin logs administrator` | Fetch recent administrator log events |
+| `duo-cli admin logs activity` | Fetch recent activity log events |
+| `duo-cli admin raw <METHOD> <PATH>` | Call an Admin API path directly for long-tail coverage |
 
 ### Auth API
 
@@ -179,6 +218,7 @@ if "allow" in result.lower():
 All commands support `--output json` for machine-readable output:
 
 ```bash
+duo-cli -o json admin users --limit 10
 duo-cli -o json auth preauth jsmith
 duo-cli -o json universal login jsmith
 ```

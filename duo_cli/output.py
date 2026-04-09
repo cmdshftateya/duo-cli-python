@@ -27,3 +27,19 @@ def render(data, columns: list[str], *, output_format: str = "table", title: str
     for row in data:
         table.add_row(*(str(row.get(c, "")) for c in columns))
     console.print(table)
+
+
+def render_object(data: dict, *, output_format: str = "table", title: str = ""):
+    """Render a single dict as JSON or a two-column key/value table."""
+    if output_format == "json":
+        console.print_json(json.dumps(data, default=str))
+        return
+
+    table = Table(title=title, show_header=False, show_lines=False)
+    table.add_column("field", style="cyan")
+    table.add_column("value")
+    for key, value in data.items():
+        if isinstance(value, (dict, list)):
+            value = json.dumps(value, default=str)
+        table.add_row(str(key), str(value))
+    console.print(table)

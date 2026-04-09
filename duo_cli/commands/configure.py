@@ -5,6 +5,14 @@ import click
 from duo_cli.config import load_config, save_config
 
 SETUP_HELP = {
+    "admin": (
+        "\n  To get Admin API credentials:\n"
+        "  1. Log into the Duo Admin Panel (admin.duosecurity.com)\n"
+        "  2. Go to Applications > Protect an Application\n"
+        "  3. Search for \"Admin API\" in the application catalog\n"
+        "  4. Click Protect to create the integration\n"
+        "  5. Copy the Integration key, Secret key, and API hostname below\n"
+    ),
     "auth": (
         "\n  To get Auth API credentials:\n"
         "  1. Log into the Duo Admin Panel (admin.duosecurity.com)\n"
@@ -26,14 +34,14 @@ SETUP_HELP = {
     ),
 }
 
-API_CHOICES = click.Choice(["auth", "universal"])
+API_CHOICES = click.Choice(["auth", "admin", "universal"])
 
 
 @click.command()
 @click.option("--api", type=API_CHOICES, default=None,
               help="Which Duo API to configure.")
-@click.option("--ikey", default=None, help="Integration key (auth API).")
-@click.option("--skey", default=None, help="Secret key (auth API).")
+@click.option("--ikey", default=None, help="Integration key (auth/admin API).")
+@click.option("--skey", default=None, help="Secret key (auth/admin API).")
 @click.option("--client-id", default=None, help="Client ID (universal API).")
 @click.option("--client-secret", default=None, help="Client secret (universal API).")
 @click.option("--host", default=None, help="Duo API hostname.")

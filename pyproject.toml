@@ -13,7 +13,7 @@ authors = [
     {name = "Colin Medfisch"},
 ]
 dependencies = [
-    "duo-client>=5.0.0",
+    "duo-client>=5.4.0",
     "duo-universal>=2.0.0",
     "click>=8.1",
     "rich>=13.0",

@@ -3,6 +3,7 @@
 import click
 
 from duo_cli import __version__
+from duo_cli.commands.admin import admin
 from duo_cli.commands.configure import configure
 from duo_cli.commands.auth import auth
 from duo_cli.commands.universal import universal
@@ -20,6 +21,7 @@ def cli(ctx, output):
 
 
 cli.add_command(configure)
+cli.add_command(admin)
 cli.add_command(auth)
 cli.add_command(universal)
 

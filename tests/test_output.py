@@ -2,8 +2,7 @@
 
 import json
 
-from duo_cli.output import render
-from rich.console import Console
+from duo_cli.output import render, render_object
 
 
 def test_render_json(capsys):
@@ -35,3 +34,18 @@ def test_render_missing_keys(capsys):
     render(data, ["name", "role"], output_format="table")
     captured = capsys.readouterr()
     assert "alice" in captured.out
+
+
+def test_render_object_json(capsys):
+    render_object({"name": "alice", "meta": {"role": "admin"}}, output_format="json")
+    captured = capsys.readouterr()
+    parsed = json.loads(captured.out)
+    assert parsed["name"] == "alice"
+    assert parsed["meta"]["role"] == "admin"
+
+
+def test_render_object_table(capsys):
+    render_object({"name": "alice", "role": "admin"}, output_format="table", title="User")
+    captured = capsys.readouterr()
+    assert "alice" in captured.out
+    assert "role" in captured.out

@@ -56,6 +56,16 @@ class TestConfigure:
         assert result.exit_code == 0
         assert "Universal API configuration saved" in result.output
 
+    def test_configure_admin_noninteractive(self, runner):
+        result = runner.invoke(cli, [
+            "configure", "--api", "admin",
+            "--ikey", "DITEST123456789012",
+            "--skey", "testsecret",
+            "--host", "api-test.duosecurity.com",
+        ])
+        assert result.exit_code == 0
+        assert "Admin API configuration saved" in result.output
+
     def test_configure_auth_interactive(self, runner):
         result = runner.invoke(cli, ["configure"], input="auth\nDIKEY123\nsecret\napi-host.duo.com\n")
         assert result.exit_code == 0
@@ -70,6 +80,12 @@ class TestConfigure:
         result = runner.invoke(cli, ["configure", "--api", "auth"],
                                input="DIKEY123\nsecret\napi-host.duo.com\n")
         assert "Auth API" in result.output
+        assert "Protect an Application" in result.output
+
+    def test_configure_shows_setup_help_admin(self, runner):
+        result = runner.invoke(cli, ["configure", "--api", "admin"],
+                               input="DIKEY123\nsecret\napi-host.duo.com\n")
+        assert "Admin API" in result.output
         assert "Protect an Application" in result.output
 
     def test_configure_shows_setup_help_universal(self, runner):

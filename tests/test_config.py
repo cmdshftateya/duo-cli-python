@@ -13,7 +13,7 @@ def _isolate_config(tmp_path, monkeypatch):
     monkeypatch.setenv("DUO_CLI_CONFIG", str(tmp_path / "config.json"))
     # Clear any Duo env vars that might leak from the real environment
     for key in list(os.environ):
-        if key.startswith("DUO_"):
+        if key.startswith("DUO_") and key != "DUO_CLI_CONFIG":
             monkeypatch.delenv(key, raising=False)
 
 
@@ -43,6 +43,7 @@ class TestLoadSave:
 
     def test_round_trip_all_api_sections(self):
         config = {
+            "admin": {"ikey": "DI_ADMIN", "skey": "sk_admin", "host": "api-admin.duo.com"},
             "auth": {"ikey": "DI_AUTH", "skey": "sk_auth", "host": "api-auth.duo.com"},
             "universal": {
                 "client_id": "DI_UNI",
@@ -62,6 +63,17 @@ class TestGetClientKwargs:
         })
         result = get_client_kwargs("auth")
         assert result == {"ikey": "DI_A", "skey": "SK_A", "host": "api-a.duo.com"}
+
+    def test_loads_admin_from_config_file(self):
+        save_config({
+            "admin": {"ikey": "DI_ADMIN", "skey": "SK_ADMIN", "host": "api-admin.duo.com"},
+        })
+        result = get_client_kwargs("admin")
+        assert result == {
+            "ikey": "DI_ADMIN",
+            "skey": "SK_ADMIN",
+            "host": "api-admin.duo.com",
+        }
 
     def test_env_vars_override_config(self, monkeypatch):
         save_config({
